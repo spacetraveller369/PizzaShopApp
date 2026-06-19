@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "Создать роль";
+}
+
+<div class="container mt-5" style="max-width: 500px;">
+    <div class="card shadow p-4">
+        <h3 class="mb-3 text-center">Новая роль</h3>
+        
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+
+            <div class="mb-3">
+                <label class="form-label">Название роли:</label>
+                <input type="text" name="roleName" class="form-control" placeholder="Например: Admin, Manager" required />
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-secondary">Назад к списку</a>
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+            </div>
+        </form>
+    </div>
+</div>

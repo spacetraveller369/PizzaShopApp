@@ -1,0 +1,77 @@
+@model IEnumerable<PizzaShopApp.Models.AdBlock>
+@{
+    ViewData["Title"] = "Панель администратора";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-4">Панель управления Пиццерией</h2>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm p-4 h-100">
+                <h5 class="card-title text-secondary mb-3">Контактный Email</h5>
+                <p class="small text-muted">На этот адрес будут «отправляться» сообщения из формы связи.</p>
+                <form asp-action="UpdateEmail" method="post">
+                    <div class="mb-3">
+                        <input type="email" name="newEmail" class="form-control" value="@ViewBag.NotificationEmail" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 rounded-pill">Сохранить Email</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm p-4 h-100">
+                <h5 class="card-title text-secondary mb-3">Загрузить рекламный баннер</h5>
+                <form asp-action="AddAd" method="post" class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Страница сайта</label>
+                        <select name="pageName" class="form-select">
+                            <option value="Главная">Главная</option>
+                            <option value="Пицца">Пицца</option>
+                            <option value="Салаты">Салаты</option>
+                        </select>
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label">URL картинки баннера</label>
+                        <input type="text" name="imageUrl" class="form-control" placeholder="https://..." required />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Ссылка при клике (необязательно)</label>
+                        <input type="text" name="targetUrl" class="form-control" placeholder="https://..." />
+                    </div>
+                    <div class="col-12 text-end">
+                        <button type="submit" class="btn btn-success rounded-pill px-4">Добавить баннер</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm p-4 mt-4 mb-5">
+        <h5 class="card-title text-secondary mb-3">Действующие баннеры</h5>
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Страница</th>
+                    <th>Превью</th>
+                    <th class="text-end">Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ad in Model)
+                {
+                    <tr>
+                        <td><span class="badge bg-secondary">@ad.PageName</span></td>
+                        <td><img src="@ad.ImageUrl" style="max-height: 50px; max-width: 150px;" class="rounded" /></td>
+                        <td class="text-end">
+                            <form asp-action="DeleteAd" asp-route-id="@ad.Id" method="post">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
